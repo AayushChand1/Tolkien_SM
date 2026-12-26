@@ -1,338 +1,410 @@
 {
- "parchment_texture": {
-  "width": 256,
-  "height": 256,
-  "x": 0,
-  "y": 0,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "water_texture": {
-  "width": 256,
-  "height": 256,
-  "x": 259,
-  "y": 0,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "forest_xs": {
-  "width": 48,
-  "height": 48,
-  "x": 518,
-  "y": 0,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "forest_s": {
-  "width": 56,
-  "height": 56,
-  "x": 569,
-  "y": 0,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "forest_m": {
-  "width": 64,
-  "height": 64,
-  "x": 628,
-  "y": 0,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "forest_l": {
-  "width": 72,
-  "height": 72,
-  "x": 0,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "grass_s": {
-  "width": 40,
-  "height": 40,
-  "x": 75,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "grass_m": {
-  "width": 52,
-  "height": 52,
-  "x": 118,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "grass_l": {
-  "width": 64,
-  "height": 64,
-  "x": 173,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "farmland_s": {
-  "width": 24,
-  "height": 24,
-  "x": 240,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "farmland_m": {
-  "width": 36,
-  "height": 36,
-  "x": 267,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "farmland_l": {
-  "width": 48,
-  "height": 48,
-  "x": 306,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "wetland_s": {
-  "width": 32,
-  "height": 32,
-  "x": 357,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "wetland_m": {
-  "width": 44,
-  "height": 44,
-  "x": 392,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "wetland_l": {
-  "width": 56,
-  "height": 56,
-  "x": 439,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "sand_s": {
-  "width": 24,
-  "height": 24,
-  "x": 498,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "sand_m": {
-  "width": 32,
-  "height": 32,
-  "x": 525,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "sand_l": {
-  "width": 40,
-  "height": 40,
-  "x": 560,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "rock_s": {
-  "width": 40,
-  "height": 40,
-  "x": 603,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "rock_m": {
-  "width": 52,
-  "height": 52,
-  "x": 646,
-  "y": 259,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "rock_l": {
-  "width": 64,
-  "height": 64,
-  "x": 0,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "ice_s": {
-  "width": 24,
-  "height": 24,
-  "x": 67,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "ice_m": {
-  "width": 32,
-  "height": 32,
-  "x": 94,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "ice_l": {
-  "width": 40,
-  "height": 40,
-  "x": 129,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "mountain": {
-  "width": 74,
-  "height": 39,
-  "x": 172,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "volcano": {
-  "width": 48,
-  "height": 46,
-  "x": 249,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "mountain_range_m": {
-  "width": 105,
-  "height": 50,
-  "x": 300,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "mountain_range_l": {
-  "width": 159,
-  "height": 69,
-  "x": 408,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "castle": {
-  "width": 38,
-  "height": 45,
-  "x": 570,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "palace": {
-  "width": 40,
-  "height": 43,
-  "x": 611,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "temple_hindu": {
-  "width": 34,
-  "height": 42,
-  "x": 654,
-  "y": 334,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "temple_buddhist": {
-  "width": 34,
-  "height": 40,
-  "x": 0,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "church": {
-  "width": 30,
-  "height": 45,
-  "x": 37,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "mosque": {
-  "width": 34,
-  "height": 42,
-  "x": 70,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "temple": {
-  "width": 36,
-  "height": 36,
-  "x": 107,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "monument": {
-  "width": 22,
-  "height": 40,
-  "x": 146,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "ruins": {
-  "width": 40,
-  "height": 32,
-  "x": 171,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "battlefield": {
-  "width": 36,
-  "height": 36,
-  "x": 214,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "village": {
-  "width": 30,
-  "height": 32,
-  "x": 253,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "town": {
-  "width": 42,
-  "height": 34,
-  "x": 286,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "city": {
-  "width": 54,
-  "height": 48,
-  "x": 331,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- },
- "capital": {
-  "width": 58,
-  "height": 52,
-  "x": 388,
-  "y": 406,
-  "pixelRatio": 1,
-  "sdf": false
- }
+  "parchment_texture": {
+    "width": 512,
+    "height": 512,
+    "x": 0,
+    "y": 0,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "water_texture": {
+    "width": 320,
+    "height": 320,
+    "x": 515,
+    "y": 0,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "forest_xs": {
+    "width": 160,
+    "height": 160,
+    "x": 716,
+    "y": 758,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "forest_s": {
+    "width": 176,
+    "height": 176,
+    "x": 633,
+    "y": 515,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "forest_m": {
+    "width": 208,
+    "height": 208,
+    "x": 243,
+    "y": 515,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "forest_l": {
+    "width": 240,
+    "height": 240,
+    "x": 0,
+    "y": 515,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "rock_s": {
+    "width": 112,
+    "height": 112,
+    "x": 115,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "grass_s": {
+    "width": 112,
+    "height": 112,
+    "x": 850,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "farmland_s": {
+    "width": 112,
+    "height": 112,
+    "x": 735,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "wetland_s": {
+    "width": 112,
+    "height": 112,
+    "x": 345,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "sand_s": {
+    "width": 112,
+    "height": 112,
+    "x": 230,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "ice_s": {
+    "width": 112,
+    "height": 112,
+    "x": 0,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "rock_m": {
+    "width": 144,
+    "height": 144,
+    "x": 294,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "grass_m": {
+    "width": 144,
+    "height": 144,
+    "x": 0,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "farmland_m": {
+    "width": 144,
+    "height": 144,
+    "x": 879,
+    "y": 758,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "wetland_m": {
+    "width": 144,
+    "height": 144,
+    "x": 588,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "sand_m": {
+    "width": 144,
+    "height": 144,
+    "x": 441,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "ice_m": {
+    "width": 144,
+    "height": 144,
+    "x": 147,
+    "y": 937,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "rock_l": {
+    "width": 176,
+    "height": 176,
+    "x": 179,
+    "y": 758,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "grass_l": {
+    "width": 176,
+    "height": 176,
+    "x": 812,
+    "y": 515,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "farmland_l": {
+    "width": 176,
+    "height": 176,
+    "x": 454,
+    "y": 515,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "wetland_l": {
+    "width": 176,
+    "height": 176,
+    "x": 537,
+    "y": 758,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "sand_l": {
+    "width": 176,
+    "height": 176,
+    "x": 358,
+    "y": 758,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "ice_l": {
+    "width": 176,
+    "height": 176,
+    "x": 0,
+    "y": 758,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_b": {
+    "width": 76,
+    "height": 42,
+    "x": 611,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_c": {
+    "width": 76,
+    "height": 41,
+    "x": 764,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_range_m_b": {
+    "width": 102,
+    "height": 53,
+    "x": 0,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_range_m_c": {
+    "width": 109,
+    "height": 52,
+    "x": 105,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_range_l_b": {
+    "width": 155,
+    "height": 71,
+    "x": 627,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_range_l_c": {
+    "width": 164,
+    "height": 72,
+    "x": 460,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "hill": {
+    "width": 43,
+    "height": 20,
+    "x": 160,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "hill_b": {
+    "width": 49,
+    "height": 19,
+    "x": 206,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "hill_c": {
+    "width": 49,
+    "height": 19,
+    "x": 258,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "battlefield": {
+    "width": 36,
+    "height": 36,
+    "x": 982,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "capital": {
+    "width": 58,
+    "height": 52,
+    "x": 217,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "castle": {
+    "width": 38,
+    "height": 45,
+    "x": 494,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "church": {
+    "width": 30,
+    "height": 45,
+    "x": 535,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "city": {
+    "width": 54,
+    "height": 48,
+    "x": 386,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "monument": {
+    "width": 22,
+    "height": 40,
+    "x": 880,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mosque": {
+    "width": 34,
+    "height": 42,
+    "x": 690,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain": {
+    "width": 74,
+    "height": 39,
+    "x": 905,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_range_l": {
+    "width": 159,
+    "height": 69,
+    "x": 785,
+    "y": 1084,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "mountain_range_m": {
+    "width": 105,
+    "height": 50,
+    "x": 278,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "palace": {
+    "width": 40,
+    "height": 43,
+    "x": 568,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "ruins": {
+    "width": 40,
+    "height": 32,
+    "x": 84,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "temple": {
+    "width": 36,
+    "height": 36,
+    "x": 0,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "temple_buddhist": {
+    "width": 34,
+    "height": 40,
+    "x": 843,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "temple_hindu": {
+    "width": 34,
+    "height": 42,
+    "x": 727,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "town": {
+    "width": 42,
+    "height": 34,
+    "x": 39,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "village": {
+    "width": 30,
+    "height": 32,
+    "x": 127,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "volcano": {
+    "width": 48,
+    "height": 46,
+    "x": 443,
+    "y": 1199,
+    "pixelRatio": 1,
+    "sdf": false
+  }
 }

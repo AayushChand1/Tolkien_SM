@@ -445,7 +445,7 @@
       "source": "ne2_shaded",
       "maxzoom": 8,
       "layout": {
-        "visibility": "none"
+        "visibility": "visible"
       },
       "paint": {
         "raster-opacity": [
@@ -457,18 +457,18 @@
             "zoom"
           ],
           0,
-          0.6,
-          4,
-          0.55,
-          6,
-          0.45,
+          0.3,
+          5,
+          0.36,
+          6.5,
+          0.24,
           8,
           0
         ],
-        "raster-saturation": -0.85,
-        "raster-hue-rotate": 30,
-        "raster-contrast": 0.15,
-        "raster-brightness-max": 0.92
+        "raster-saturation": -0.45,
+        "raster-hue-rotate": -12,
+        "raster-contrast": 0.3,
+        "raster-brightness-max": 1
       }
     },
     {
@@ -478,7 +478,15 @@
       "source-layer": "park",
       "minzoom": 7.5,
       "paint": {
-        "fill-color": "rgba(150, 160, 110, 0.14)",
+        "fill-color": [
+          "step",
+          [
+            "zoom"
+          ],
+          "rgba(150, 160, 110, 0.14)",
+          11,
+          "rgba(150, 160, 110, 0.06)"
+        ],
         "fill-antialias": false
       }
     },
@@ -1055,6 +1063,243 @@
       }
     },
     {
+      "id": "water_low",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "swimming_pool"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ]
+      ],
+      "paint": {
+        "fill-color": "rgba(183, 191, 165, 0.92)",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "water_outline_low_echo2",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "minzoom": 2,
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "swimming_pool"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "ocean"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(70, 104, 96, 0.22)",
+        "line-width": 0.6,
+        "line-offset": [
+          "step",
+          [
+            "zoom"
+          ],
+          3.4,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "id": "water_outline_low_echo",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "minzoom": 2,
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "swimming_pool"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "ocean"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(70, 104, 96, 0.42)",
+        "line-width": 0.6,
+        "line-offset": [
+          "step",
+          [
+            "zoom"
+          ],
+          1.7,
+          5,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "water_outline_low",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "swimming_pool"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(58, 46, 34, 0.85)",
+        "line-width": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "ocean",
+            0.6,
+            0.15
+          ],
+          4,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "ocean",
+            0.8,
+            0.4
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "ocean",
+            1,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
       "id": "water",
       "type": "fill",
       "source": "openmaptiles",
@@ -1077,12 +1322,58 @@
             "brunnel"
           ],
           "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "river"
         ]
       ],
       "paint": {
         "fill-color": "rgba(152, 170, 156, 1)",
         "fill-pattern": "water_texture",
         "fill-antialias": false
+      }
+    },
+    {
+      "id": "water_river_fill",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "swimming_pool"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ]
+      ],
+      "paint": {
+        "fill-color": "rgba(172, 196, 194, 0.92)",
+        "fill-antialias": true
       }
     },
     {
@@ -1125,22 +1416,39 @@
       },
       "paint": {
         "line-color": "rgba(58, 46, 34, 0.9)",
-        "line-width": {
-          "stops": [
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          [
+            "match",
             [
-              6,
-              0.1
+              "get",
+              "class"
             ],
+            "ocean",
+            1.1,
+            0.6
+          ],
+          12,
+          [
+            "match",
             [
-              6.5,
-              0.5
+              "get",
+              "class"
             ],
-            [
-              10,
-              1.2
-            ]
-          ]
-        }
+            "ocean",
+            1.2,
+            0.8
+          ],
+          14,
+          1.2
+        ]
       }
     },
     {
@@ -1174,6 +1482,14 @@
             "class"
           ],
           "river"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "pond"
         ]
       ],
       "layout": {
@@ -1233,11 +1549,9 @@
             "zoom"
           ],
           9,
-          "rgba(70, 104, 96, 0.7)",
+          "rgba(86, 128, 126, 0.6)",
           12,
-          "rgba(62, 70, 58, 0.85)",
-          14,
-          "rgba(58, 46, 34, 0.9)"
+          "rgba(86, 128, 126, 0.85)"
         ],
         "line-width": [
           "interpolate",
@@ -1250,11 +1564,11 @@
           9,
           0.35,
           11,
-          0.55,
+          0.5,
           13,
-          0.9,
-          14,
-          1.2
+          0.8,
+          15,
+          1.0
         ]
       }
     },
@@ -1263,7 +1577,7 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "water",
-      "minzoom": 13,
+      "minzoom": 12.5,
       "filter": [
         "all",
         [
@@ -1295,9 +1609,21 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "rgba(70, 104, 96, 0.45)",
-        "line-width": 0.6,
-        "line-offset": 3,
+        "line-color": "rgba(86, 128, 126, 0.55)",
+        "line-width": 0.5,
+        "line-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          1.5,
+          15,
+          3.0
+        ],
         "line-opacity": [
           "interpolate",
           [
@@ -1306,19 +1632,84 @@
           [
             "zoom"
           ],
-          13,
+          12.5,
           0,
-          14.5,
+          14,
           1
         ]
       }
     },
     {
-      "id": "road_halo",
+      "id": "water_outline_river_echo2",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "minzoom": 14.5,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "swimming_pool"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(86, 128, 126, 0.4)",
+        "line-width": 0.5,
+        "line-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          3.2,
+          16,
+          5.5
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15.5,
+          1
+        ]
+      }
+    },
+    {
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "minzoom": 11,
       "filter": [
         "all",
         [
@@ -1328,9 +1719,7 @@
             "class"
           ],
           [
-            "motorway",
-            "trunk",
-            "primary"
+            "secondary"
           ],
           true,
           false
@@ -1356,17 +1745,242 @@
         "line-cap": "round",
         "line-join": "round"
       },
+      "id": "road_secondary_halo",
+      "minzoom": 12.5,
       "paint": {
-        "line-color": "rgba(244, 232, 196, 0.6)",
-        "line-width": 3.4
+        "line-color": "rgba(244, 232, 196, 0.5)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          2.2,
+          14,
+          3.0,
+          16,
+          3.8,
+          18,
+          5.0
+        ]
       }
     },
     {
-      "id": "road_major",
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "minzoom": 9.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "secondary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "ramp"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "id": "road_secondary",
+      "minzoom": 12,
+      "paint": {
+        "line-color": "rgba(125, 92, 62, 0.92)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          14,
+          1.0,
+          16,
+          1.5,
+          18,
+          2.4
+        ]
+      }
+    },
+    {
+      "id": "road_halo",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "motorway",
+              "trunk"
+            ],
+            true,
+            false
+          ],
+          11,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "motorway",
+              "trunk",
+              "primary"
+            ],
+            true,
+            false
+          ]
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "ramp"
+          ],
+          1
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(244, 232, 196, 0.6)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          3.5,
+          13,
+          7,
+          15,
+          10.5,
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "id": "road_casing_primary",
+      "type": "line",
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "primary"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "ramp"
+          ],
+          1
+        ]
+      ],
+      "minzoom": 11,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(126, 94, 66, 0.92)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          1.0,
+          12,
+          1.8,
+          13,
+          3.2,
+          15,
+          6.0,
+          18,
+          12.0
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation"
+    },
+    {
+      "id": "road_casing_major",
+      "type": "line",
       "filter": [
         "all",
         [
@@ -1399,12 +2013,13 @@
           1
         ]
       ],
+      "minzoom": 9.5,
       "layout": {
         "line-cap": "round",
         "line-join": "round"
       },
       "paint": {
-        "line-color": "rgba(110, 70, 42, 0.85)",
+        "line-color": "rgba(112, 80, 54, 0.95)",
         "line-width": [
           "interpolate",
           [
@@ -1413,21 +2028,24 @@
           [
             "zoom"
           ],
-          6,
-          0.6,
-          10,
-          1,
-          14,
-          1.6
+          9.5,
+          1.0,
+          11,
+          2.2,
+          13,
+          4.2,
+          15,
+          7.5,
+          18,
+          15.0
         ]
-      }
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation"
     },
     {
-      "id": "road_primary",
+      "id": "road_fill_primary",
       "type": "line",
-      "source": "openmaptiles",
-      "source-layer": "transportation",
-      "minzoom": 11,
       "filter": [
         "all",
         [
@@ -1459,12 +2077,13 @@
           1
         ]
       ],
+      "minzoom": 12,
       "layout": {
         "line-cap": "round",
         "line-join": "round"
       },
       "paint": {
-        "line-color": "rgba(110, 70, 42, 0.75)",
+        "line-color": "rgba(243, 232, 206, 1)",
         "line-width": [
           "interpolate",
           [
@@ -1473,14 +2092,85 @@
           [
             "zoom"
           ],
-          6,
+          12,
+          0,
+          12.5,
           0.6,
-          10,
-          1,
-          14,
-          1.6
+          13,
+          1.6,
+          15,
+          4.0,
+          18,
+          9.6
         ]
-      }
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation"
+    },
+    {
+      "id": "road_fill_major",
+      "type": "line",
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "motorway",
+            "trunk"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "ramp"
+          ],
+          1
+        ]
+      ],
+      "minzoom": 11,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "rgba(243, 232, 206, 1)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0,
+          11.5,
+          0.8,
+          13,
+          2.4,
+          15,
+          5.3,
+          18,
+          12.6
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation"
     },
     {
       "id": "boundary_country_low",
@@ -1749,7 +2439,12 @@
         ],
         "text-size": 12,
         "symbol-placement": "line",
-        "text-letter-spacing": 0.1
+        "text-letter-spacing": 0.1,
+        "text-offset": [
+          0,
+          -0.9
+        ],
+        "symbol-spacing": 420
       },
       "paint": {
         "text-color": "rgba(70, 104, 96, 1)",
@@ -1778,8 +2473,15 @@
           false
         ],
         [
-          "has",
-          "name"
+          "any",
+          [
+            "has",
+            "name"
+          ],
+          [
+            "has",
+            "name_en"
+          ]
         ]
       ],
       "layout": {
@@ -1815,36 +2517,252 @@
             "zoom"
           ],
           [
-            "match",
+            "case",
             [
-              "get",
-              "class"
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "volcano"
             ],
             "volcano",
-            "volcano",
-            "mountain"
+            [
+              "<",
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              600
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "round",
+                  [
+                    "coalesce",
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "ele"
+                      ],
+                      0
+                    ],
+                    0
+                  ]
+                ],
+                3
+              ],
+              0,
+              "hill",
+              1,
+              "hill_b",
+              "hill_c"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "round",
+                  [
+                    "coalesce",
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "ele"
+                      ],
+                      0
+                    ],
+                    0
+                  ]
+                ],
+                3
+              ],
+              0,
+              "mountain",
+              1,
+              "mountain_b",
+              "mountain_c"
+            ]
           ],
           9,
           [
-            "match",
+            "case",
             [
-              "get",
-              "class"
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "volcano"
             ],
             "volcano",
-            "volcano",
-            "mountain_range_m"
+            [
+              "<",
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              600
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "round",
+                  [
+                    "coalesce",
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "ele"
+                      ],
+                      0
+                    ],
+                    0
+                  ]
+                ],
+                3
+              ],
+              0,
+              "hill",
+              1,
+              "hill_b",
+              "hill_c"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "round",
+                  [
+                    "coalesce",
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "ele"
+                      ],
+                      0
+                    ],
+                    0
+                  ]
+                ],
+                3
+              ],
+              0,
+              "mountain_range_m",
+              1,
+              "mountain_range_m_b",
+              "mountain_range_m_c"
+            ]
           ],
           11.5,
           [
-            "match",
+            "case",
             [
-              "get",
-              "class"
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "volcano"
             ],
             "volcano",
-            "volcano",
-            "mountain_range_l"
+            [
+              "<",
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              600
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "round",
+                  [
+                    "coalesce",
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "ele"
+                      ],
+                      0
+                    ],
+                    0
+                  ]
+                ],
+                3
+              ],
+              0,
+              "hill",
+              1,
+              "hill_b",
+              "hill_c"
+            ],
+            [
+              "match",
+              [
+                "%",
+                [
+                  "round",
+                  [
+                    "coalesce",
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "ele"
+                      ],
+                      0
+                    ],
+                    0
+                  ]
+                ],
+                3
+              ],
+              0,
+              "mountain_range_l",
+              1,
+              "mountain_range_l_b",
+              "mountain_range_l_c"
+            ]
           ]
         ],
         "icon-size": [
@@ -1853,84 +2771,144 @@
             "zoom"
           ],
           [
-            "interpolate",
+            "case",
             [
-              "linear"
-            ],
-            [
-              "coalesce",
+              "<",
               [
-                "to-number",
+                "coalesce",
                 [
-                  "get",
-                  "ele"
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
                 ],
                 0
               ],
-              0
+              600
             ],
-            0,
-            0.6,
-            2500,
             0.8,
-            5000,
-            1.0,
-            8000,
-            1.25
+            [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              0,
+              0.6,
+              2500,
+              0.8,
+              5000,
+              1.0,
+              8000,
+              1.25
+            ]
           ],
           9,
           [
-            "interpolate",
+            "case",
             [
-              "linear"
-            ],
-            [
-              "coalesce",
+              "<",
               [
-                "to-number",
+                "coalesce",
                 [
-                  "get",
-                  "ele"
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
                 ],
                 0
               ],
-              0
+              600
             ],
-            0,
-            0.7,
-            2500,
-            0.8,
-            5000,
             0.9,
-            8000,
-            1.0
+            [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              0,
+              0.7,
+              2500,
+              0.8,
+              5000,
+              0.9,
+              8000,
+              1.0
+            ]
           ],
           11.5,
           [
-            "interpolate",
+            "case",
             [
-              "linear"
-            ],
-            [
-              "coalesce",
+              "<",
               [
-                "to-number",
+                "coalesce",
                 [
-                  "get",
-                  "ele"
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
                 ],
                 0
               ],
-              0
+              600
             ],
-            0,
-            0.5,
-            2500,
-            0.6,
-            5000,
-            0.7,
-            8000,
-            0.8
+            1,
+            [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              0,
+              0.5,
+              2500,
+              0.6,
+              5000,
+              0.7,
+              8000,
+              0.8
+            ]
           ]
         ],
         "symbol-sort-key": [
@@ -1955,31 +2933,109 @@
             "zoom"
           ],
           [
-            "literal",
+            "case",
             [
-              0,
-              1.0
+              "<",
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              600
+            ],
+            [
+              "literal",
+              [
+                0,
+                0.7
+              ]
+            ],
+            [
+              "literal",
+              [
+                0,
+                1.0
+              ]
             ]
           ],
           9,
           [
-            "literal",
+            "case",
             [
-              0,
-              1.5
+              "<",
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              600
+            ],
+            [
+              "literal",
+              [
+                0,
+                0.8
+              ]
+            ],
+            [
+              "literal",
+              [
+                0,
+                1.5
+              ]
             ]
           ],
           11.5,
           [
-            "literal",
+            "case",
             [
-              0,
-              2.3
+              "<",
+              [
+                "coalesce",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "ele"
+                  ],
+                  0
+                ],
+                0
+              ],
+              600
+            ],
+            [
+              "literal",
+              [
+                0,
+                0.9
+              ]
+            ],
+            [
+              "literal",
+              [
+                0,
+                2.3
+              ]
             ]
           ]
         ],
         "text-optional": true,
-        "icon-padding": 4,
+        "icon-padding": 1,
         "text-padding": 2,
         "text-max-width": 7
       },
@@ -1997,8 +3053,15 @@
       "filter": [
         "all",
         [
-          "has",
-          "name"
+          "any",
+          [
+            "has",
+            "name"
+          ],
+          [
+            "has",
+            "name_en"
+          ]
         ],
         [
           "any",
@@ -2068,16 +3131,15 @@
       "filter": [
         "all",
         [
-          "has",
-          "name"
-        ],
-        [
-          "!=",
+          "any",
           [
-            "get",
-            "class"
+            "has",
+            "name"
           ],
-          "place_of_worship"
+          [
+            "has",
+            "name_en"
+          ]
         ],
         [
           "any",
@@ -2089,35 +3151,948 @@
             ],
             [
               "castle",
-              "monument",
-              "ruins",
-              "archaeological_site"
+              "monument"
             ],
             true,
             false
           ],
           [
-            "match",
+            "all",
             [
-              "get",
-              "subclass"
+              "match",
+              [
+                "get",
+                "class"
+              ],
+              [
+                "attraction",
+                "museum"
+              ],
+              true,
+              false
             ],
             [
-              "castle",
-              "fort",
-              "palace",
-              "monument",
-              "memorial",
-              "ruins",
-              "archaeological_site",
-              "battlefield",
-              "tomb",
-              "city_gate",
-              "citywalls",
-              "manor"
+              "any",
+              [
+                "any",
+                [
+                  "in",
+                  "palace",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "durbar",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "palazzo",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "mahal",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "any",
+                [
+                  "in",
+                  "castle",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "fortress",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "fort ",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "citadel",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "city wall",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "kasbah",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "any",
+                [
+                  "in",
+                  "battlefield",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "in",
+                  "battle of",
+                  [
+                    "downcase",
+                    [
+                      "to-string",
+                      [
+                        "coalesce",
+                        [
+                          "get",
+                          "name_en"
+                        ],
+                        [
+                          "get",
+                          "name:latin"
+                        ],
+                        [
+                          "get",
+                          "name"
+                        ],
+                        ""
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "all",
+                [
+                  "==",
+                  [
+                    "get",
+                    "class"
+                  ],
+                  "attraction"
+                ],
+                [
+                  "any",
+                  [
+                    "any",
+                    [
+                      "in",
+                      "ruin",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "archaeolog",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "temple of",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "pyramid",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "amphitheat",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "forum",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "aqueduct",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "colosseum",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "acropolis",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "parthenon",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "agora",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "any",
+                    [
+                      "in",
+                      "tomb",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "mausoleum",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "obelisk",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "column",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "in",
+                      "memorial",
+                      [
+                        "downcase",
+                        [
+                          "to-string",
+                          [
+                            "coalesce",
+                            [
+                              "get",
+                              "name_en"
+                            ],
+                            [
+                              "get",
+                              "name:latin"
+                            ],
+                            [
+                              "get",
+                              "name"
+                            ],
+                            ""
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "!",
+          [
+            "any",
+            [
+              "in",
+              "view",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
             ],
-            true,
-            false
+            [
+              "in",
+              "party",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "banquet",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              " park",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "hotel",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "parking",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ]
           ]
         ]
       ],
@@ -2145,39 +4120,647 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": 12,
         "icon-image": [
-          "match",
+          "case",
           [
-            "get",
-            "subclass"
+            "any",
+            [
+              "in",
+              "battlefield",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "battle of",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "battlefield",
+          [
+            "any",
+            [
+              "in",
+              "palace",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "durbar",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "palazzo",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ],
+            [
+              "in",
+              "mahal",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "name_en"
+                    ],
+                    [
+                      "get",
+                      "name:latin"
+                    ],
+                    [
+                      "get",
+                      "name"
+                    ],
+                    ""
+                  ]
+                ]
+              ]
+            ]
           ],
           "palace",
-          "palace",
-          "monument",
-          "monument",
-          "memorial",
-          "monument",
-          "tomb",
-          "monument",
+          [
+            "any",
+            [
+              "==",
+              [
+                "get",
+                "subclass"
+              ],
+              "ruins"
+            ],
+            [
+              "any",
+              [
+                "in",
+                "ruin",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "archaeolog",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "temple of",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "pyramid",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "amphitheat",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "forum",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "aqueduct",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "colosseum",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "acropolis",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "parthenon",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "agora",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
           "ruins",
-          "ruins",
-          "archaeological_site",
-          "ruins",
-          "battlefield",
-          "battlefield",
+          [
+            "any",
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "monument"
+            ],
+            [
+              "any",
+              [
+                "in",
+                "tomb",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "mausoleum",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "obelisk",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "column",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "in",
+                "memorial",
+                [
+                  "downcase",
+                  [
+                    "to-string",
+                    [
+                      "coalesce",
+                      [
+                        "get",
+                        "name_en"
+                      ],
+                      [
+                        "get",
+                        "name:latin"
+                      ],
+                      [
+                        "get",
+                        "name"
+                      ],
+                      ""
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "monument",
           "castle"
         ],
         "icon-size": 0.9,
         "symbol-sort-key": [
-          "coalesce",
+          "+",
           [
-            "get",
-            "rank"
+            "coalesce",
+            [
+              "get",
+              "rank"
+            ],
+            99
           ],
-          99
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "monument"
+            ],
+            1000,
+            0
+          ]
         ],
         "text-anchor": "top",
         "text-offset": [
@@ -2233,7 +4816,7 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": 20,
         "symbol-sort-key": [
@@ -2257,19 +4840,46 @@
       }
     },
     {
-      "id": "label_country",
+      "id": "label_country_minor",
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "place",
-      "minzoom": 2,
+      "minzoom": 5,
       "maxzoom": 7,
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "class"
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "country"
         ],
-        "country"
+        [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "iso_a2"
+            ],
+            ""
+          ],
+          [
+            "VA",
+            "SM",
+            "MC",
+            "LI",
+            "AD",
+            "GI",
+            "GG",
+            "JE",
+            "IM"
+          ],
+          true,
+          false
+        ]
       ],
       "layout": {
         "text-field": [
@@ -2295,20 +4905,9 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
-        "text-size": {
-          "stops": [
-            [
-              0,
-              8
-            ],
-            [
-              10,
-              14
-            ]
-          ]
-        },
+        "text-size": 12,
         "symbol-sort-key": [
           "coalesce",
           [
@@ -2490,7 +5089,7 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": 14,
         "symbol-sort-key": [
@@ -2550,9 +5149,9 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
-        "text-size": 16,
+        "text-size": 15,
         "symbol-sort-key": [
           "coalesce",
           [
@@ -2562,7 +5161,7 @@
           99
         ],
         "text-max-width": 8,
-        "text-padding": 3,
+        "text-padding": 8,
         "text-transform": "uppercase",
         "text-letter-spacing": 0.06
       },
@@ -2577,8 +5176,8 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "place",
-      "minzoom": 7,
-      "maxzoom": 8,
+      "minzoom": 5.5,
+      "maxzoom": 7,
       "filter": [
         "all",
         [
@@ -2622,7 +5221,7 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": 14,
         "symbol-sort-key": [
@@ -2694,7 +5293,7 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": 15,
         "symbol-sort-key": [
@@ -2721,7 +5320,7 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "place",
-      "minzoom": 5.5,
+      "minzoom": 7,
       "filter": [
         "all",
         [
@@ -2765,9 +5364,9 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
-        "text-size": 16,
+        "text-size": 18,
         "symbol-sort-key": [
           "coalesce",
           [
@@ -2835,9 +5434,9 @@
           ]
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
-        "text-size": 17,
+        "text-size": 20,
         "symbol-sort-key": [
           "coalesce",
           [
@@ -2855,68 +5454,6 @@
         "text-color": "rgba(58, 40, 24, 1)",
         "text-halo-color": "rgba(244, 232, 196, 0.92)",
         "text-halo-width": 1.6
-      }
-    },
-    {
-      "id": "physical_t1",
-      "type": "symbol",
-      "source": "physical",
-      "minzoom": 1.5,
-      "maxzoom": 5.8,
-      "filter": [
-        "==",
-        [
-          "get",
-          "tier"
-        ],
-        1
-      ],
-      "layout": {
-        "text-field": [
-          "get",
-          "name"
-        ],
-        "text-font": [
-          "IMFellEnglish-Regular"
-        ],
-        "text-size": {
-          "stops": [
-            [
-              1,
-              5
-            ],
-            [
-              7,
-              25
-            ]
-          ]
-        },
-        "text-rotate": [
-          "get",
-          "rot"
-        ],
-        "text-letter-spacing": {
-          "stops": [
-            [
-              1,
-              0.2
-            ],
-            [
-              6,
-              1
-            ]
-          ]
-        },
-        "text-rotation-alignment": "map",
-        "text-pitch-alignment": "map",
-        "text-max-width": 100,
-        "text-padding": 4,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "rgba(70, 54, 38, 0.9)",
-        "text-halo-color": "rgba(244, 232, 196, 0.92)",
-        "text-halo-width": 1
       }
     },
     {
@@ -2939,7 +5476,7 @@
           "name"
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": [
           "get",
@@ -2981,7 +5518,7 @@
           "name"
         ],
         "text-font": [
-          "IMFellEnglish-Regular"
+          "IMFellEnglish-Italic"
         ],
         "text-size": [
           "get",
@@ -3001,6 +5538,179 @@
         "text-color": "rgba(70, 54, 38, 0.9)",
         "text-halo-color": "rgba(244, 232, 196, 0.92)",
         "text-halo-width": 1.4
+      }
+    },
+    {
+      "id": "label_country",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 2,
+      "maxzoom": 7,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "country"
+        ],
+        [
+          "!",
+          [
+            "match",
+            [
+              "coalesce",
+              [
+                "get",
+                "iso_a2"
+              ],
+              ""
+            ],
+            [
+              "VA",
+              "SM",
+              "MC",
+              "LI",
+              "AD",
+              "GI",
+              "GG",
+              "JE",
+              "IM"
+            ],
+            true,
+            false
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "case",
+          [
+            "has",
+            "name:nonlatin"
+          ],
+          [
+            "get",
+            "name:latin"
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "name_en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "IMFellEnglish-Italic"
+        ],
+        "text-size": [
+          "step",
+          [
+            "zoom"
+          ],
+          10,
+          3.5,
+          13,
+          5,
+          17
+        ],
+        "symbol-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "rank"
+          ],
+          99
+        ],
+        "text-max-width": 8,
+        "text-padding": 3,
+        "text-optional": true,
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.15,
+        "text-variable-anchor": [
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "text-radial-offset": 0.9,
+        "text-justify": "auto"
+      },
+      "paint": {
+        "text-color": "rgba(58, 40, 24, 1)",
+        "text-halo-color": "rgba(244, 232, 196, 0.92)",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "physical_t1",
+      "type": "symbol",
+      "source": "physical",
+      "minzoom": 1.5,
+      "maxzoom": 5.8,
+      "filter": [
+        "==",
+        [
+          "get",
+          "tier"
+        ],
+        1
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "IMFellEnglish-Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              1,
+              5
+            ],
+            [
+              7,
+              25
+            ]
+          ]
+        },
+        "text-rotate": [
+          "get",
+          "rot"
+        ],
+        "text-letter-spacing": {
+          "stops": [
+            [
+              1,
+              0.2
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "map",
+        "text-max-width": 100,
+        "text-padding": 4,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "rgba(70, 54, 38, 0.9)",
+        "text-halo-color": "rgba(244, 232, 196, 0.92)",
+        "text-halo-width": 1
       }
     }
   ],
