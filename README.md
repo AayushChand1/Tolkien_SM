@@ -26,6 +26,7 @@ the halo width in `MOUNTAIN_HALO`. The style and the sprite must be deployed tog
 |---|---|
 | Sea and coast below zoom 9 | `water_low`, `water_outline_low`, `water_outline_low_echo`, `water_outline_low_echo2` |
 | Shaded relief below zoom 8 | `natural_earth` (`raster-opacity`, or `visibility: none` to remove it) |
+| Forests between zoom 9 and 13.5 | `wood_trees_xs/_s` place whole trees (`symbol-spacing` sets how many; closer is slower), `landcover_wood_xs/_s` fill large interiors, `landcover_wood_edge_*` hides trees the pattern would cut, `landcover_wood_tint` is the olive wash |
 | Hill or mountain | the `600` (metres) in `mountain_peak`, in `icon-image`, `icon-size` and `text-offset` |
 | Which drawing a peak gets | elevation modulo 3 picks the plain, `_b` or `_c` variant |
 | Which places count as historic | the `poi_historic` filter. Tiles only have the classes `castle` and `monument`, so palaces, forts, tombs and ruins tagged `attraction` or `museum` are recognised by words in their English name |

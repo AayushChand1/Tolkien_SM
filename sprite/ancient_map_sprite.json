@@ -47,6 +47,22 @@
     "pixelRatio": 1,
     "sdf": false
   },
+  "tree_xs": {
+    "width": 5,
+    "height": 9,
+    "x": 319,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
+  "tree_s": {
+    "width": 6,
+    "height": 11,
+    "x": 310,
+    "y": 1255,
+    "pixelRatio": 1,
+    "sdf": false
+  },
   "rock_s": {
     "width": 112,
     "height": 112,

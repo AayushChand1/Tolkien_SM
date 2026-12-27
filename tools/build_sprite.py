@@ -182,6 +182,13 @@ def forest(size, h, dist, w, seed):
     return p.img
 
 
+def single_tree(h, w, seed):
+    """One whole tree, for the style to place in woods too small for a pattern."""
+    p = Pen(round(h * 1.5), round(h * 1.6), seed)
+    tree(p, p.w / 2, p.h - 2, h, w)
+    return trimmed(p.img)
+
+
 def rock(size, s, dist, w, seed):
     p = Pen(size, size, seed, wrap=True)
     r = p.rng
@@ -394,10 +401,12 @@ def hills(w, h, seed, items):
 def build():
     s = {}                                               # name -> image at SS or @2x
     s["parchment_texture"], s["water_texture"] = parchment(), water()
-    s["forest_xs"] = forest(160, 7.4, 6.6, .62, 101)
-    s["forest_s"] = forest(176, 9.6, 8.7, .72, 102)
+    # MapLibre stretches fill patterns up to 2x between whole zooms, so these start small
+    s["forest_xs"] = forest(160, 5.6, 5.9, .55, 101)
+    s["forest_s"] = forest(176, 7.4, 7.4, .64, 102)
     s["forest_m"] = forest(208, 13.2, 12.6, .85, 103)
     s["forest_l"] = forest(240, 18, 18, 1.0, 104)
+    s["tree_xs"], s["tree_s"] = single_tree(7.4, .62, 170), single_tree(9.6, .72, 171)
     for stage, size, k in (("s", 112, .62), ("m", 144, .82), ("l", 176, 1.0)):
         s["rock_" + stage] = rock(size, 3.9 * k, 17 * k, .85 * k ** .5, 110)
         s["grass_" + stage] = grass(size, 6.4 * k, 15 * k, .8 * k ** .5, 120)
