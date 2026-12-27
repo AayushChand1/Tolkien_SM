@@ -155,11 +155,11 @@ def water():
 
 
 # ---------------------------------------------------------------- land cover
-def tree(p, x, y, h, w):
+def tree(p, x, y, h, w, girth=1.0, trunk=0.28):
     """Pointed leaf-shaped crown on a visible trunk, shaded on the right."""
     r = p.rng
-    crown = h * 0.72
-    ww = h * r.uniform(0.22, 0.28)
+    crown = h * (1 - trunk)
+    ww = h * r.uniform(0.22, 0.28) * girth
     top, bot = y - h, y - h + crown
     lean = r.uniform(-0.05, 0.05) * h
     left, right = [], []
@@ -183,14 +183,25 @@ def tree(p, x, y, h, w):
 def forest(size, h, dist, w, seed):
     p = Pen(size, size, seed, wrap=True)
     for x, y in scatter(size, size, dist, seed, squash=1.05, tries=45):
-        tree(p, x, y, h * p.rng.uniform(0.84, 1.16), w)
+        tree(p, x, y, h * p.rng.uniform(0.76, 1.2), w, p.rng.uniform(0.8, 1.3), p.rng.uniform(0.24, 0.33))
     return p.img
 
 
-def single_tree(h, w, seed):
-    """One whole tree, for the style to place in woods too small for a pattern."""
-    p = Pen(round(h * 1.5), round(h * 1.6), seed)
-    tree(p, p.w / 2, p.h - 2, h, w)
+# Whole trees for the style to place in woods too small for a pattern.
+# Each tree: x, y in tree heights (y down), height, girth, trunk share.
+GROVES = {
+    "grove": [(-.30, -.52, .92, 1.0, .28), (.62, -.40, 1.12, .78, .24), (-1.02, -.10, .78, 1.25, .30),
+              (.12, 0, 1.0, 1.15, .27), (1.28, .05, .74, 1.1, .32)],
+    "copse": [(.30, -.45, .80, 1.2, .30), (-.42, -.12, 1.15, .82, .25), (.78, 0, .95, 1.1, .28)],
+    "pair": [(-.36, -.16, .82, 1.25, .30), (.32, 0, 1.12, .88, .26)],
+    "tree": [(0, 0, .96, 1.12, .28)],
+}
+
+
+def grove(h, w, seed, trees):
+    p = Pen(round(h * 5), round(h * 3), seed)
+    for x, y, k, girth, trunk in trees:
+        tree(p, p.w / 2 + x * h, p.h - 3 + y * h, h * k, w, girth, trunk)
     return trimmed(p.img)
 
 
@@ -463,7 +474,8 @@ def build():
     s["forest_s"] = forest(176, 7.4, 7.4, .64, 102)
     s["forest_m"] = forest(208, 13.2, 12.6, .85, 103)
     s["forest_l"] = forest(240, 18, 18, 1.0, 104)
-    s["tree_xs"], s["tree_s"] = single_tree(7.4, .62, 170), single_tree(9.6, .72, 171)
+    for i, (n, trees) in enumerate(GROVES.items()):
+        s[n + "_xs"], s[n + "_s"] = grove(7.4, .62, 170 + i, trees), grove(9.6, .72, 180 + i, trees)
     for stage, size, k in (("s", 112, .62), ("m", 144, .82), ("l", 176, 1.0)):
         s["rock_" + stage] = rock(size, 3.9 * k, 17 * k, .85 * k ** .5, 110)
         s["grass_" + stage] = grass(size, 6.4 * k, 15 * k, .8 * k ** .5, 120)

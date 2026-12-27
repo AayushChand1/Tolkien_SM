@@ -428,7 +428,7 @@
       "cluster": false
     }
   },
-  "sprite": "https://aayushchand1.github.io/Tolkien_SM/sprite/ancient_map_sprite_bf09eddb",
+  "sprite": "https://aayushchand1.github.io/Tolkien_SM/sprite/ancient_map_sprite_f3f87725",
   "glyphs": "https://aayushchand1.github.io/Tolkien_SM/glyphs/{fontstack}/{range}.pbf",
   "layers": [
     {
@@ -1040,7 +1040,7 @@
       }
     },
     {
-      "id": "wood_trees_xs",
+      "id": "wood_tree_xs",
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "landcover",
@@ -1057,15 +1057,100 @@
       "layout": {
         "icon-image": "tree_xs",
         "symbol-placement": "line",
-        "symbol-spacing": 20,
-        "icon-padding": 0.5,
+        "symbol-spacing": 24,
+        "icon-padding": 1,
         "icon-rotation-alignment": "viewport",
         "icon-pitch-alignment": "viewport",
         "icon-anchor": "center"
       }
     },
     {
-      "id": "wood_trees_s",
+      "id": "wood_pair_xs",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 9,
+      "maxzoom": 11.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "layout": {
+        "icon-image": "pair_xs",
+        "symbol-placement": "line",
+        "symbol-spacing": 44,
+        "icon-padding": 1,
+        "icon-rotation-alignment": "viewport",
+        "icon-pitch-alignment": "viewport",
+        "icon-anchor": "center"
+      }
+    },
+    {
+      "id": "wood_copse_xs",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 9,
+      "maxzoom": 11.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "layout": {
+        "icon-image": "copse_xs",
+        "symbol-placement": "line",
+        "symbol-spacing": 75,
+        "icon-padding": [
+          1,
+          4,
+          1,
+          4
+        ],
+        "icon-rotation-alignment": "viewport",
+        "icon-pitch-alignment": "viewport",
+        "icon-anchor": "center"
+      }
+    },
+    {
+      "id": "wood_grove_xs",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 9,
+      "maxzoom": 11.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "layout": {
+        "icon-image": "grove_xs",
+        "symbol-placement": "line",
+        "symbol-spacing": 130,
+        "icon-padding": [
+          4,
+          10,
+          4,
+          10
+        ],
+        "icon-rotation-alignment": "viewport",
+        "icon-pitch-alignment": "viewport",
+        "icon-anchor": "center"
+      }
+    },
+    {
+      "id": "wood_tree_s",
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "landcover",
@@ -1082,8 +1167,93 @@
       "layout": {
         "icon-image": "tree_s",
         "symbol-placement": "line",
-        "symbol-spacing": 24,
-        "icon-padding": 0.5,
+        "symbol-spacing": 30,
+        "icon-padding": 1,
+        "icon-rotation-alignment": "viewport",
+        "icon-pitch-alignment": "viewport",
+        "icon-anchor": "center"
+      }
+    },
+    {
+      "id": "wood_pair_s",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 11.5,
+      "maxzoom": 13.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "layout": {
+        "icon-image": "pair_s",
+        "symbol-placement": "line",
+        "symbol-spacing": 56,
+        "icon-padding": 1,
+        "icon-rotation-alignment": "viewport",
+        "icon-pitch-alignment": "viewport",
+        "icon-anchor": "center"
+      }
+    },
+    {
+      "id": "wood_copse_s",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 11.5,
+      "maxzoom": 13.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "layout": {
+        "icon-image": "copse_s",
+        "symbol-placement": "line",
+        "symbol-spacing": 95,
+        "icon-padding": [
+          2,
+          5,
+          2,
+          5
+        ],
+        "icon-rotation-alignment": "viewport",
+        "icon-pitch-alignment": "viewport",
+        "icon-anchor": "center"
+      }
+    },
+    {
+      "id": "wood_grove_s",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 11.5,
+      "maxzoom": 13.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "layout": {
+        "icon-image": "grove_s",
+        "symbol-placement": "line",
+        "symbol-spacing": 165,
+        "icon-padding": [
+          5,
+          13,
+          5,
+          13
+        ],
         "icon-rotation-alignment": "viewport",
         "icon-pitch-alignment": "viewport",
         "icon-anchor": "center"
