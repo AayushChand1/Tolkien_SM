@@ -5,7 +5,7 @@ A MapLibre GL style that draws the real world as a pen-and-ink parchment map.
 | Path | What it is |
 |---|---|
 | `ancient_map_updated.json` | The style. Load this in the web tool or Maputnik. |
-| `sprite/` | Icons, patterns and textures (four files, always deployed together). **Generated, do not edit.** |
+| `sprite/` | Icons, patterns and textures (four files per version; the style names the one it uses). **Generated, do not edit.** |
 | `glyphs/` | IM Fell English. The style uses `IMFellEnglish-Italic` only. |
 | `tools/build_sprite.py` | Draws the sprite. |
 | `tools/icons/` | Finished @2x drawings (buildings, volcano, first mountain variants) the script packs in. |
@@ -16,9 +16,9 @@ A MapLibre GL style that draws the real world as a pen-and-ink parchment map.
 python3 tools/build_sprite.py
 ```
 
-Needs Pillow and numpy; takes about 10 seconds and gives the same result every time.
+Needs Pillow and numpy; takes about 20 seconds and gives the same result every time.
 Tree size and spacing are in `build()`, mountain arrangements in `CLUSTERS`, hills in `HILLS`,
-the halo width in `MOUNTAIN_HALO`. The style and the sprite must be deployed together.
+the halo width in `MOUNTAIN_HALO`. The script puts a version in the sprite's file name and updates the `sprite` line in the style, so commit both. Older versions can be deleted once nobody has the old style cached (a day is plenty).
 
 ## Where things are decided in the style
 

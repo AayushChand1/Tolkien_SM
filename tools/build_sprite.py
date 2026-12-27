@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Build the ancient-map sprite (1x and @2x, PNG and JSON).
 
-    python3 tools/build_sprite.py            writes sprite/ancient_map_sprite*
-    python3 tools/build_sprite.py OUT_DIR    writes somewhere else
+    python3 tools/build_sprite.py            writes sprite/ancient_map_sprite_<version>*
+                                             and points the style at it
+    python3 tools/build_sprite.py OUT_DIR    writes somewhere else, style untouched
+
+The version comes from the drawings. Every new sprite therefore has a new URL, so
+a browser can never combine a new style with an old sprite from its cache.
 
 Needs Pillow and numpy. Output is deterministic: same script, same sprite.
 
@@ -10,13 +14,14 @@ Textures, land-cover patterns, hills and the _b/_c mountain variants are drawn
 here. The buildings, the volcano and the first mountain variants are finished
 drawings kept as @2x PNGs in tools/icons/ (edit those by hand).
 """
-import json, math, random, sys
+import hashlib, io, json, math, random, re, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "sprite"
+STYLE = HERE.parent / "ancient_map_updated.json"
 NAME = "ancient_map_sprite"
 SS = 8                       # drawing scale; 1x units are used everywhere below
 INK = (52, 36, 22)
@@ -398,6 +403,58 @@ def hills(w, h, seed, items):
 
 
 # ---------------------------------------------------------------- build
+def cluster_colours(px, k, rounds=30):
+    """Pick k colours that stand in for the RGBA pixels px (n, 4)."""
+    cols, n = np.unique(px, axis=0, return_counts=True)
+    if len(cols) <= k:
+        return cols
+    a = cols[:, 3:] / 255                                # compare as seen: faint pixels matter less
+    pts, wt = np.hstack([cols[:, :3] * a, cols[:, 3:]]).astype(np.float32), n.astype(np.float64) ** .5
+    mid, far = [int(n.argmax())], np.full(len(pts), np.inf)
+    for _ in range(k - 1):                               # start spread out, so rare colours get a place
+        far = np.minimum(far, ((pts - pts[mid[-1]]) ** 2).sum(1))
+        mid.append(int((far * wt).argmax()))
+    mid = pts[mid]
+    for _ in range(rounds):
+        near = nearest(pts, mid)
+        w = np.bincount(near, wt, k)
+        new = np.stack([np.bincount(near, wt * pts[:, c], k) for c in range(4)], 1)
+        mid = np.where(w[:, None] > 0, new / np.maximum(w, 1e-9)[:, None], mid).astype(np.float32)
+    mid[:, :3] /= np.maximum(mid[:, 3:], 1) / 255
+    return np.clip(mid.round(), 0, 255).astype(np.uint8)
+
+
+def nearest(pts, mid):
+    d = (pts ** 2).sum(1)[:, None] - 2 * pts @ mid.T + (mid ** 2).sum(1)[None]
+    return d.argmin(1)
+
+
+def to_palette(sheet, boxes):
+    """Store the sheet with 256 shared colours: about a third of the size of full colour.
+    The big textures get shades of their own, everything else shares the rest."""
+    a = np.array(sheet)
+    out, pal = np.zeros(a.shape[:2], np.uint8), [np.zeros((1, 4), np.uint8)]
+    rest = a[..., 3] > 0
+    todo = []
+    for box, k in boxes:
+        m = np.zeros_like(rest)
+        m[box[1]:box[3], box[0]:box[2]] = True
+        rest &= ~m
+        todo.append((m, k))
+    todo.append((rest, 255 - sum(k for _, k in boxes)))
+    for m, k in todo:
+        px = a[m]
+        cols = cluster_colours(px, k)
+        u, inv = np.unique(px, axis=0, return_inverse=True)
+        pre = lambda c: np.hstack([c[:, :3] * (c[:, 3:] / 255), c[:, 3:]]).astype(np.float32)
+        out[m] = (nearest(pre(u), pre(cols)) + sum(map(len, pal)))[inv.ravel()]
+        pal.append(cols)
+    pal = np.vstack(pal)
+    im = Image.fromarray(out, "P")
+    im.putpalette(pal[:, :3].tobytes())
+    return im, pal[:, 3].tobytes()
+
+
 def build():
     s = {}                                               # name -> image at SS or @2x
     s["parchment_texture"], s["water_texture"] = parchment(), water()
@@ -433,7 +490,7 @@ def build():
             x, y, shelf = 0, y + shelf + gap, 0
         pos[n], x, shelf = (x, y), x + w + gap, max(shelf, h)
     H = y + shelf
-    OUT.mkdir(parents=True, exist_ok=True)
+    files, version = {}, hashlib.sha256()
     for ratio, imgs, suffix in ((1, at1, ""), (2, at2, "@2x")):
         sheet = Image.new("RGBA", (W * ratio, H * ratio), (0, 0, 0, 0))
         index = {}
@@ -441,9 +498,23 @@ def build():
             px, py = pos[n][0] * ratio, pos[n][1] * ratio
             sheet.paste(imgs[n], (px, py))
             index[n] = {"width": imgs[n].width, "height": imgs[n].height, "x": px, "y": py, "pixelRatio": ratio, "sdf": False}
-        sheet.save(OUT / f"{NAME}{suffix}.png", optimize=True)
-        (OUT / f"{NAME}{suffix}.json").write_text(json.dumps(index, indent=2) + "\n")
-        print(f"{NAME}{suffix}.png", sheet.size, f"{(OUT / f'{NAME}{suffix}.png').stat().st_size / 1e6:.2f} MB", len(index), "images")
+        boxes = [((x0, y0, x0 + imgs[n].width, y0 + imgs[n].height), k) for n, k in (("parchment_texture", 48), ("water_texture", 32))
+                 for x0, y0 in [(pos[n][0] * ratio, pos[n][1] * ratio)]]
+        sheet, alpha = to_palette(sheet, boxes)
+        buf = io.BytesIO()
+        sheet.save(buf, "PNG", optimize=True, transparency=alpha)
+        files[suffix + ".png"] = buf.getvalue()
+        files[suffix + ".json"] = (json.dumps(index, indent=2) + "\n").encode()
+        version.update(sheet.tobytes() + bytes(sheet.getpalette()) + alpha + files[suffix + ".json"])
+    name = f"{NAME}_{version.hexdigest()[:8]}"
+    OUT.mkdir(parents=True, exist_ok=True)
+    for end, data in files.items():
+        (OUT / (name + end)).write_bytes(data)
+        print(name + end, f"{len(data) / 1e6:.2f} MB")
+    if len(sys.argv) == 1:
+        style = STYLE.read_text()
+        STYLE.write_text(re.sub(r'("sprite": "[^"]*/)ancient_map_sprite\w*"', rf'\g<1>{name}"', style, count=1))
+        print("style now uses", name)
 
 
 if __name__ == "__main__":

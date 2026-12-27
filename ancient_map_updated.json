@@ -428,7 +428,7 @@
       "cluster": false
     }
   },
-  "sprite": "https://aayushchand1.github.io/Tolkien_SM/sprite/ancient_map_sprite",
+  "sprite": "https://aayushchand1.github.io/Tolkien_SM/sprite/ancient_map_sprite_bf09eddb",
   "glyphs": "https://aayushchand1.github.io/Tolkien_SM/glyphs/{fontstack}/{range}.pbf",
   "layers": [
     {
@@ -892,25 +892,6 @@
       }
     },
     {
-      "id": "landcover_wood_tint",
-      "type": "fill",
-      "source": "openmaptiles",
-      "source-layer": "landcover",
-      "minzoom": 7,
-      "filter": [
-        "==",
-        [
-          "get",
-          "class"
-        ],
-        "wood"
-      ],
-      "paint": {
-        "fill-color": "rgba(128, 134, 76, 0.12)",
-        "fill-antialias": false
-      }
-    },
-    {
       "id": "landcover_wood_xs",
       "type": "fill",
       "source": "openmaptiles",
@@ -949,10 +930,10 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "rgb(223, 209, 164)",
-        "line-width": 9,
-        "line-offset": 4.0,
-        "line-blur": 1.5
+        "line-color": "rgb(236, 219, 176)",
+        "line-width": 8.5,
+        "line-offset": 3.75,
+        "line-blur": 1
       }
     },
     {
@@ -994,10 +975,10 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "rgb(223, 209, 164)",
-        "line-width": 10,
-        "line-offset": 4.5,
-        "line-blur": 1.5
+        "line-color": "rgb(236, 219, 176)",
+        "line-width": 8.5,
+        "line-offset": 3.75,
+        "line-blur": 1
       }
     },
     {
@@ -1036,6 +1017,25 @@
       ],
       "paint": {
         "fill-pattern": "forest_l",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "landcover_wood_tint",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "minzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
+      "paint": {
+        "fill-color": "rgba(128, 134, 76, 0.12)",
         "fill-antialias": false
       }
     },
